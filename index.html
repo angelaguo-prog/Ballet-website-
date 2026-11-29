@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En Pointe – A Beginner’s Guide to Ballet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f5;
+    --blush: #f0dde1;
+    --blush-deep: #ecd0d8;
+    --mauve: #b4809a;
+    --rose: #a8546e;
+    --plum: #86485a;
+    --plum-btn: #8a4560;
+    --ink: #3b2230;
+    --text: #5d4552;
+    --line: #dfbcc8;
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --wrap: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--cream); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+
+  /* Shared type */
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--rose); }
+  .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--rose); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -.02em; }
+  h2 { font-size: clamp(44px, 6vw, 76px); }
+  em { font-style: italic; }
+  .btn { display: inline-block; background: var(--plum-btn); color: #fff; font-weight: 700; font-size: 15px; padding: 16px 28px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(138,69,96,.6); transition: background .2s; }
+  .btn:hover { background: var(--ink); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(253,248,245,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #f0e4e4; }
+  .nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+  .logo { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--plum); letter-spacing: -.01em; }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav ul a { font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+  .nav ul a:hover { color: var(--rose); }
+  .nav .pill { justify-self: end; background: var(--plum-btn); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 10px 22px; border-radius: 999px; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; padding: 80px 0 90px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(72px, 10vw, 132px); margin: 22px 0 34px; color: #4a2c3d; }
+  .hero h1 em { display: block; color: var(--mauve); padding-left: .55em; margin-top: -.12em; }
+  .hero p { max-width: 460px; font-size: 16px; }
+  .hero .cta { display: flex; align-items: center; gap: 22px; margin-top: 36px; flex-wrap: wrap; }
+  .hero .cta span { font-style: italic; font-size: 15px; }
+  .ring { position: absolute; border: 1px solid var(--line); border-radius: 50%; pointer-events: none; }
+  .ring.a { width: 220px; height: 220px; left: -60px; top: 105px; }
+  .ring.b { width: 190px; height: 190px; left: 0; top: 135px; }
+  .hero-art { position: relative; justify-self: end; width: min(100%, 560px); }
+  .hero-art::before { content: ""; position: absolute; inset: -20px -12px -30px -16px; border: 1px solid var(--line); border-radius: 300px 300px 36px 36px; transform: rotate(1.2deg); }
+  .arch { position: relative; aspect-ratio: 1 / .86; background: radial-gradient(ellipse at 50% 70%, #2a1f28, #0e0a10 70%); border-radius: 280px 280px 36px 36px; overflow: hidden; }
+  .arch img { width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; left: -22px; bottom: -34px; background: var(--blush-deep); color: var(--plum); font-family: var(--serif); font-style: italic; font-size: 19px; padding: 14px 26px; border-radius: 999px; }
+  .tag i { font-size: 12px; margin: 0 8px; }
+
+  /* What is ballet */
+  .about { background: var(--plum); color: #f6e4ea; padding: 120px 0 130px; }
+  .about .wrap { display: grid; grid-template-columns: 1fr 2.4fr; gap: 40px; }
+  .about .label { font-size: 13px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #e0b5c4; padding-top: 12px; }
+  .about h2 { color: #fff; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.12; letter-spacing: -.01em; }
+  .about h2 em { color: #f0cfda; }
+  .about .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; border-top: 1px solid rgba(255,255,255,.25); margin-top: 52px; padding-top: 36px; font-size: 15px; line-height: 1.8; }
+
+  /* Elements */
+  .elements { padding: 120px 0 110px; }
+  .elements .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
+  .elements .head h2 { margin-top: 22px; }
+  .elements .head p { max-width: 380px; font-size: 15px; padding-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border: 1px solid var(--line); }
+  .card { position: relative; padding: 24px 28px 28px; min-height: 330px; display: flex; flex-direction: column; justify-content: flex-end; border-right: 1px solid var(--line); transition: background .25s; }
+  .card:last-child { border-right: 0; }
+  .card .n { position: absolute; top: 24px; left: 28px; font-size: 14px; font-weight: 700; letter-spacing: .1em; color: var(--rose); }
+  .card .dot { position: absolute; top: 24px; right: 28px; width: 38px; height: 38px; border: 1px solid var(--rose); border-radius: 50%; transition: background .25s; }
+  .card .hint { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--rose); margin-bottom: 8px; }
+  .card h3 { font-size: 34px; margin-bottom: 14px; letter-spacing: -.01em; }
+  .card p { font-size: 15px; line-height: 1.7; }
+  .card:hover, .card:focus-within { background: #f8eaee; }
+  .card:hover .dot, .card:focus-within .dot { background: var(--mauve); border-color: var(--mauve); }
+
+  /* Begin */
+  .begin { background: var(--blush); padding: 100px 0 110px; }
+  .begin .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .photo { position: relative; aspect-ratio: 1 / 1.05; background: linear-gradient(160deg, #d9c9c6, #bda6a0); border-radius: 300px 300px 24px 24px; overflow: visible; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .note { position: absolute; right: -28px; bottom: -22px; width: 230px; background: var(--cream); padding: 20px 22px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.35; color: var(--ink); transform: rotate(-4deg); box-shadow: 0 14px 30px -14px rgba(59,34,48,.4); }
+  .begin h2 { margin: 22px 0 28px; font-size: clamp(44px, 5.6vw, 72px); line-height: .98; }
+  .begin .lead { font-size: 15px; line-height: 2; }
+  .steps { list-style: none; margin-top: 32px; }
+  .steps li { display: grid; grid-template-columns: 34px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .steps b { display: grid; place-items: center; width: 32px; height: 32px; margin-top: 4px; border-radius: 50%; background: var(--plum-btn); color: #fff; font-size: 13px; }
+  .steps h3 { font-size: 24px; letter-spacing: 0; line-height: 1.2; }
+  .steps p { font-size: 14.5px; line-height: 1.6; }
+
+  /* Facts */
+  .facts { padding: 110px 0 80px; text-align: center; }
+  .facts .eyebrow { justify-content: center; }
+  .facts h2 { margin: 18px 0 64px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 90px; }
+  .stat { padding: 36px 16px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat strong { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 52px; line-height: 1; color: var(--rose); }
+  .stat span { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--plum); }
+  blockquote { margin: 90px auto 0; max-width: 900px; font-family: var(--serif); font-weight: 300; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.15; color: var(--ink); }
+  cite { display: block; margin-top: 30px; font-family: var(--serif); font-style: normal; font-size: 14px; letter-spacing: .3em; text-transform: uppercase; color: var(--mauve); }
+  cite::before { content: "— "; }
+
+  footer { margin-top: 70px; border-top: 1px solid var(--line); padding: 36px 0 56px; }
+  footer .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; font-size: 14px; }
+  footer .logo { font-size: 22px; }
+  footer a.top { justify-self: end; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--plum); }
+
+  a:focus-visible, .card:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .nav .wrap { grid-template-columns: 1fr auto; }
+    .hero .wrap, .begin .wrap, .about .wrap { grid-template-columns: 1fr; }
+    .hero-art { justify-self: center; }
+    .about .cols { grid-template-columns: 1fr; gap: 20px; }
+    .elements .head { flex-direction: column; align-items: flex-start; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card { border-bottom: 1px solid var(--line); min-height: 280px; }
+    .stats { grid-template-columns: 1fr 1fr; border-radius: 24px; }
+    .stat:nth-child(2) { border-right: 0; }
+    .note { right: 8px; }
+    footer .wrap { grid-template-columns: 1fr; text-align: center; }
+    footer a.top { justify-self: center; }
+  }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .card { border-right: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">En Pointe</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#elements">Elements</a></li>
+        <li><a href="#begin">Begin</a></li>
+        <li><a href="#facts">Facts</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#begin">Start here</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="ring a"></span><span class="ring b"></span>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">A beginner’s guide to ballet</p>
+        <h1>Grace in <em>motion.</em></h1>
+        <p>Ballet is where athletic discipline meets expressive art. Step inside its elegant world—no pointe shoes required.</p>
+        <div class="cta">
+          <a class="btn" href="#about">Discover ballet</a>
+          <span>Scroll to take your first step</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="arch">
+          <!-- Replace with your exported Figma image -->
+          <img src="images/dancer.jpg" alt="A ballerina in an arabesque on a dark stage" onerror="this.style.display='none'">
+        </div>
+        <div class="tag">strength <i>×</i> softness</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <p class="label">What is ballet?</p>
+      <div>
+        <h2>A conversation between <em>body, music,</em> and imagination.</h2>
+        <div class="cols">
+          <p>Ballet began in the courts of Renaissance Italy and France, then grew into a theatrical art performed around the world.</p>
+          <p>Its movements look effortless, but each one is built on years of practice, coordination, and a beautifully detailed technique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="elements" id="elements">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">The anatomy of ballet</p>
+          <h2>Four parts, one art.</h2>
+        </div>
+        <p>Every dancer weaves these elements together—learning each separately, then letting them become one.</p>
+      </div>
+      <div class="grid">
+        <article class="card" tabindex="0">
+          <span class="n">01</span><span class="dot"></span>
+          <p class="hint">I · II · III</p>
+          <h3>Technique</h3>
+          <p>The vocabulary: positions, turns, jumps, and precise alignment.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="n">02</span><span class="dot"></span>
+          <p class="hint">2 / 4 · 3 / 4</p>
+          <h3>Musicality</h3>
+          <p>Moving with rhythm, melody, phrasing, and the breath of the music.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="n">03</span><span class="dot"></span>
+          <p class="hint">feel · tell</p>
+          <h3>Artistry</h3>
+          <p>Turning steps into a story through expression, intention, and style.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="n">04</span><span class="dot"></span>
+          <p class="hint">rise · hold</p>
+          <h3>Strength</h3>
+          <p>Quiet power, control, flexibility, and balance working together.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="begin" id="begin">
+    <div class="wrap">
+      <div class="photo">
+        <!-- Replace with your exported Figma image -->
+        <img src="images/pointe-shoes.jpg" alt="Close-up of pointe shoes with ribbons" onerror="this.style.display='none'">
+        <p class="note">Pointe is earned slowly, with a teacher—not rushed.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Your first plié</p>
+        <h2>Begin where you are.</h2>
+        <p class="lead">You don’t need a certain body type, age, or level of flexibility.<br>Curiosity and a good teacher are enough.</p>
+        <ol class="steps">
+          <li><b>1</b><div><h3>Find a beginner class</h3><p>Look for an adult or open-level class with a patient, qualified teacher.</p></div></li>
+          <li><b>2</b><div><h3>Wear what feels good</h3><p>Comfortable stretchy clothes and soft shoes or socks are all you need.</p></div></li>
+          <li><b>3</b><div><h3>Learn the foundations</h3><p>Posture, turnout, plié, tendu, and musical timing come before big tricks.</p></div></li>
+          <li><b>4</b><div><h3>Be patient with yourself</h3><p>Ballet is a practice, not a performance. Small progress is real progress.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="facts">
+    <div class="wrap">
+      <p class="eyebrow">Did you know?</p>
+      <h2>Tiny facts. Big wonder.</h2>
+      <div class="stats">
+        <div class="stat"><strong>400+</strong><span>Years of history</span></div>
+        <div class="stat"><strong>5</strong><span>Basic foot positions</span></div>
+        <div class="stat"><strong>32</strong><span>Fouettés in Swan Lake</span></div>
+        <div class="stat"><strong>1</strong><span>Universal language</span></div>
+      </div>
+      <blockquote>“The body says what words cannot.”
+        <cite>Martha Graham</cite>
+      </blockquote>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">En Pointe</a>
+    <p>Made for the curious, the graceful, and the just-beginning.</p>
+    <a class="top" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
